@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Εκσυγχρονισμός και κοινωνία – Τρικούπης και Δηλιγιάννης</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f2f7f6;
+      --bg-card: #ffffff;
+      --accent: #145c6b;          /* petrol/teal */
+      --accent-soft: #c8e9ee;
+      --border: #c2d7d6;
+      --border-strong: #0f3d46;
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-strong: 0 7px 20px rgba(0, 0, 0, 0.14);
+      --text-main: #1e2b29;
+      --text-muted: #546260;
+      --step-dot: #a3bcc1;
+      --step-dot-active: #145c6b;
+      --info-bg: #e0f2f1;
+      --info-border: #80cbc4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e0f4f4 0, #f2f7f6 45%, #f2f7f6 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.2rem 1.2rem 0.4rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: nowrap;         /* ΠΑΝΤΑ δίπλα, όχι από πάνω */
+      justify-content: flex-start;
+    }
+
+    .site-logo {
+      height: 64px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .title-text {
+      flex: 1;
+    }
+
+    .title-text h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .title-text p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto 2.2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem 1rem;
+      margin: 0 0 1.3rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.3rem;
+      color: #1c5f4f;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      margin: 0.35rem 0 0.25rem;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0.2rem 0 0.35rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: justify;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      box-shadow: none;
+    }
+
+    button.small {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    button.secondary:not(:disabled):hover {
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    .role-box {
+      background: #edf7f6;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #c4dde0;
+      font-size: 0.9rem;
+    }
+
+    .role-box.side-b {
+      background: #e9f1ff;
+      border-color: #c0cfee;
+    }
+
+    .role-box.judges {
+      background: #f4f8e7;
+      border-color: #dae5b9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.08rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge.side-badge {
+      background: #c5dafa;
+      color: #194f99;
+    }
+
+    .badge.judge {
+      background: #e2f0b8;
+      color: #4e6513;
+    }
+
+    textarea,
+    input[type="number"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.2rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #f7faf8;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.6rem;
+      margin: 0.6rem 0;
+    }
+
+    .vote-box {
+      background: #f7faf8;
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .vote-box strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .vote-results {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      background: #fdf5e3;
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #f4d9a7;
+      text-align: justify;
+    }
+
+    .bar-chart {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-label {
+      width: 120px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #e1ebe5;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #66bb6a, #1b5e20);
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.side-b {
+      background: linear-gradient(90deg, #42a5f5, #0d47a1);
+    }
+
+    .bar-fill.unsure {
+      background: linear-gradient(90deg, #ffb74d, #ef6c00);
+    }
+
+    .bar-value {
+      width: 52px;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-indicator {
+      margin: 0.6rem auto 0.4rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--step-dot);
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .step-dot.active {
+      background: var(--step-dot-active);
+      transform: scale(1.1);
+    }
+
+    .step-dot:hover {
+      transform: scale(1.15);
+    }
+
+    .timer-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .timer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .timer-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .inline-inputs label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .inline-inputs input {
+      width: 70px;
+    }
+
+    .speaker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .speaker-label span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .rubric-table {
+      display: grid;
+      grid-template-columns: 1.2fr 0.6fr 0.6fr;
+      gap: 0.2rem;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .rubric-row {
+      display: contents;
+    }
+
+    .rubric-row > div {
+      padding: 0.3rem 0.4rem;
+      border-bottom: 1px solid #e4ece7;
+    }
+
+    .rubric-row.header > div {
+      font-weight: 600;
+      background: #e1f3f3;
+      border-bottom-color: #c3dde0;
+    }
+
+    .rubric-label {
+      font-weight: 500;
+      text-align: justify;
+    }
+
+    .rubric-col-label {
+      text-align: center;
+    }
+
+    .rubric-input {
+      width: 100%;
+      text-align: center;
+    }
+
+    .rubric-summary {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      background: #f1f8e9;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #c5e1a5;
+      text-align: justify;
+    }
+
+    .rubric-bar {
+      margin-top: 0.4rem;
+      height: 12px;
+      background: #e1ebe5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rubric-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #81c784, #2e7d32);
+      transition: width 0.3s ease;
+    }
+
+    .scenario,
+    .source-block {
+      border-radius: 10px;
+      border: 1px solid #d1ddd7;
+      padding: 0.45rem 0.6rem;
+      background: #f7faf8;
+      font-size: 0.9rem;
+    }
+
+    .scenario summary,
+    .source-block summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scenario summary::-webkit-details-marker,
+    .source-block summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .scenario[open],
+    .source-block[open] {
+      background: #f2f8ec;
+      border-color: #d0e4bf;
+    }
+
+    .scenario-description {
+      margin-top: 0.3rem;
+      margin-bottom: 0.4rem;
+      text-align: justify;
+    }
+
+    .scenario-notes textarea {
+      min-height: 80px;
+    }
+
+    .source-text {
+      font-size: 0.9rem;
+      text-align: justify;
+      margin: 0.3rem 0;
+    }
+
+    .source-ref {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      text-align: justify;
+    }
+
+    .phrase-bank {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.85rem;
+      margin: 0.5rem 0 0.8rem;
+      text-align: justify;
+    }
+
+    .phrase-bank ul {
+      margin: 0.2rem 0 0.4rem 1.1rem;
+      padding-left: 0;
+    }
+
+    .phrase-bank li {
+      margin-bottom: 0.15rem;
+    }
+
+    .poll-block {
+      background: #f7faf8;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #d7e2dc;
+      margin: 0.5rem 0;
+      text-align: justify;
+    }
+
+    .likert-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      align-items: center;
+      margin-top: 0.3rem;
+    }
+
+    .likert-row > span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+    }
+
+    .likert-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 0.1rem;
+    }
+
+    .likert-col input {
+      width: 56px;
+      text-align: center;
+    }
+
+    #citizen-sliders {
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .range-row {
+      margin-bottom: 0.3rem;
+    }
+
+    .range-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .range-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      min-width: 26px;
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .range-row input[type="range"] {
+      width: 100%;
+    }
+
+    textarea#class-summary {
+      min-height: 90px;
+      margin-top: 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.8rem 1rem 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .step-indicator {
+      max-width: 980px;
+      margin: 0.6rem auto 0.5rem;
+    }
+
+    .no-print {
+      /* elements hidden in print */
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1rem 0.7rem 0.2rem;
+      }
+      .title-text h1 {
+        font-size: 1.2rem;
+      }
+      .card {
+        padding: 1rem 0.85rem 0.9rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header {
+        text-align: left;
+        padding-bottom: 0;
+      }
+      main {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        padding: 0;
+        margin-bottom: 0.6rem;
+      }
+      .step {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .step-indicator {
+        display: none;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <div class="title-text">
+      <h1>Εκσυγχρονισμός και κοινωνία – Τρικούπης και Δηλιγιάννης</h1>
+      <p>
+        Διαδραστική δραστηριότητα για τον 19ο αιώνα: εκσυγχρονισμός, φόροι, δάνεια,
+        κοινωνικές αντιθέσεις. Ποιος κερδίζει και ποιος χάνει από τις πολιτικές του
+        Χαρίλαου Τρικούπη και του Θεόδωρου Δηλιγιάννη; Πώς βιώνεται η «πρόοδος»
+        από διαφορετικές κοινωνικές ομάδες;
+      </p>
+    </div>
+  </div>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Εισαγωγή – Εκσυγχρονισμός, πολιτική και κοινωνία</h2>
+
+    <p>
+      Στο τελευταίο τέταρτο του 19ου αιώνα η Ελλάδα ζει μια περίοδο έντονων αλλαγών.
+      Ο Χαρίλαος Τρικούπης επιχειρεί μια μεγάλη «ανορθωτική προσπάθεια»:
+      θέλει να ενισχύσει το κράτος, να οργανώσει καλύτερα τον στρατό και τον στόλο,
+      να αναπτύξει τη βιομηχανία και τις συγκοινωνίες με μεγάλα έργα υποδομής
+      (σιδηρόδρομοι, δρόμοι, διώρυγα Κορίνθου κτλ.).
+    </p>
+    <p>
+      Για να πετύχει όμως τους στόχους του, επιβάλλει βαριά φορολογία και
+      καταφεύγει σε δάνεια από το εξωτερικό. Πολλοί πολίτες –ιδίως από τα
+      μεσαία και κατώτερα στρώματα– νιώθουν ότι επιβαρύνονται άδικα. Ο
+      Θεόδωρος Δηλιγιάννης εκφράζει σε μεγάλο βαθμό αυτή τη δυσαρέσκεια,
+      μιλώντας για χαμηλότερη φορολογία και καταγγέλλοντας την εύνοια προς
+      τους οικονομικά ισχυρούς.
+    </p>
+    <p>
+      Στη δραστηριότητα αυτή δεν θα ψάξουμε «ποιος είχε δίκιο» απλοϊκά,
+      αλλά θα προσπαθήσουμε να καταλάβουμε:
+      <strong>πώς λειτουργεί ο εκσυγχρονισμός</strong>,
+      <strong>ποιο κοινωνικό κόστος έχει</strong> και
+      <strong>γιατί οι πολιτικές αποφάσεις προκαλούν συχνά αντιθέσεις και
+      διχασμούς μέσα στην κοινωνία</strong>.
+    </p>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" disabled>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Έναρξη ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Προ-ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 2: Αρχική ψηφοφορία – Ποια πολιτική σε πείθει περισσότερο;</h2>
+    <p>
+      Πριν χωριστείτε σε ομάδες, η τάξη τοποθετείται στο παρακάτω ερώτημα:
+    </p>
+    <p>
+      <strong>
+        «Με βάση όσα γνωρίζεις μέχρι τώρα, ποια πολιτική θεωρείς πιο
+        συμφέρουσα για την Ελλάδα εκείνης της εποχής;»
+      </strong>
+    </p>
+    <p class="muted">
+      Οι μαθητές και οι μαθήτριες σηκώνουν χέρι και ο/η εκπαιδευτικός
+      καταγράφει τα αποτελέσματα εδώ.
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ της πολιτικής Τρικούπη</strong>
+        <p class="muted">
+          Μεγάλα έργα, εκσυγχρονισμός κράτους, ενίσχυση στρατού και στόλου,
+          δάνεια και φορολογία ως «αναγκαίες θυσίες» για την ανάπτυξη.
+        </p>
+        <input type="number" id="pre-sideA" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ της πολιτικής Δηλιγιάννη</strong>
+        <p class="muted">
+          Μικρότερη φορολογία, έμφαση στην προστασία μεσαίων και κατώτερων
+          στρωμάτων, κριτική στα μέτρα που επιβαρύνουν τον λαό.
+        </p>
+        <input type="number" id="pre-sideB" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η – Δεν παίρνω θέση</strong>
+        <p class="muted">
+          Δεν έχω ακόμη αρκετά στοιχεία ή βλέπω σοβαρά επιχειρήματα και
+          από τις δύο πλευρές.
+        </p>
+        <input type="number" id="pre-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePreVote()">Υπολογισμός &amp; γράφημα</button>
+
+    <div id="pre-results" class="vote-results"></div>
+    <div id="pre-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Ρόλοι & ομάδες -->
+  <section class="card step">
+    <h2>Βήμα 3: Ομάδες &amp; ρόλοι – Ποια φωνή αναλαμβάνεις;</h2>
+    <p>
+      Με βάση την αρχική ψηφοφορία (ή με κλήρωση, αν προτιμάτε),
+      η τάξη χωρίζεται σε τρεις ομάδες. Κάθε ομάδα έχει συγκεκριμένο ρόλο
+      μέσα στη δραστηριότητα.
+    </p>
+
+    <div class="grid-2">
+      <div class="role-box">
+        <div class="badge">🟢 Ομάδα Τρικούπη</div>
+        <p>
+          Εκπροσωπεί την άποψη ότι η Ελλάδα έπρεπε να ακολουθήσει μια
+          δυναμική πολιτική εκσυγχρονισμού, με μεγάλα έργα υποδομής,
+          ενίσχυση του κράτους και των ενόπλων δυνάμεων, ακόμη κι αν
+          αυτό σήμαινε βαριά φορολογία και δάνεια από το εξωτερικό.
+        </p>
+        <p class="muted">
+          Η ομάδα αυτή αντλεί επιχειρήματα από το σχολικό βιβλίο και τις
+          πηγές που μιλούν για τα θετικά της ανορθωτικής προσπάθειας
+          (έργα, βιομηχανία, συγκοινωνίες, διεθνές κύρος).
+        </p>
+      </div>
+
+      <div class="role-box side-b">
+        <div class="badge side-badge">🔵 Ομάδα Δηλιγιάννη</div>
+        <p>
+          Εκπροσωπεί την άποψη ότι η πολιτική Τρικούπη επιβάρυνε υπερβολικά
+          τον λαό και ότι έπρεπε να δοθεί προτεραιότητα στη μικρότερη
+          φορολογία και στην προστασία των μεσαίων και κατώτερων στρωμάτων.
+        </p>
+        <p class="muted">
+          Η ομάδα αυτή αξιοποιεί πηγές που αναδεικνύουν
+          τη λαϊκή δυσαρέσκεια (ακρίβεια, βαριά φορολογία, νομισματική
+          κρίση) και τις θέσεις του Δηλιγιάννη.
+        </p>
+      </div>
+
+      <div class="role-box judges">
+        <div class="badge judge">🟤 Ομάδα «Κοινωνικές ομάδες και κριτές»</div>
+        <p>
+          Παρακολουθεί τη συζήτηση με το βλέμμα των κοινωνικών ομάδων που
+          ζουν τις συνέπειες των πολιτικών: αγρότες, εργάτες, μικρομεσαίοι.
+          Χρησιμοποιεί πηγές που μιλούν για αγροτικό κόσμο, μετανάστευση,
+          εργατικές απεργίες και αλλαγές στην καθημερινή ζωή.
+        </p>
+        <p class="muted">
+          Στο τέλος λειτουργεί και ως ομάδα «ιστορικών – κριτών»:
+          συνοψίζει ποια επιχειρήματα θεωρεί πιο τεκμηριωμένα και πώς
+          συνδέονται με το κοινωνικό κόστος ή όφελος του εκσυγχρονισμού.
+        </p>
+      </div>
+    </div>
+
+    <p class="muted">
+      Προαιρετικά: Σημειώστε εδώ πώς κατανεμήθηκαν οι μαθητές/τριες στις ομάδες.
+    </p>
+    <textarea id="roles-notes" placeholder="Σύντομη σημείωση για τη σύνθεση των ομάδων (π.χ. πόσοι/ες σε κάθε πλευρά, ποιοι/ες παρακολουθούν ως «κοινωνικές ομάδες και κριτές»)..."></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Μελέτη των πηγών ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Μελέτη των πηγών -->
+  <section class="card step">
+    <h2>Βήμα 4: Μελέτη των πηγών – Εκσυγχρονισμός, φόροι, κοινωνία</h2>
+    <p>
+      Πριν οργανώσετε την τράπεζα επιχειρημάτων, δουλέψτε στις ομάδες με τις
+      πηγές. Κάθε ομάδα μπορεί να αναλάβει 1–2 πηγές, να υπογραμμίσει βασικές
+      φράσεις και να σημειώσει τι δείχνουν για:
+      <strong>τους στόχους του εκσυγχρονισμού</strong>,
+      <strong>το κόστος για τον λαό</strong> και
+      <strong>τις αντιδράσεις της κοινωνίας</strong>.
+    </p>
+
+    <details class="source-block">
+      <summary>Πηγή Α – Η ανορθωτική προσπάθεια του Τρικούπη (Δεσποτόπουλος)</summary>
+      <p class="source-text">
+        «Από το 1882 ως το 1895 εκδηλώθηκε η ανορθωτική προσπάθεια του Χαρίλαου Τρικούπη,
+        με κύριους στόχους: τον εκσυγχρονισμό και την ισχυροποίηση του κράτους, την
+        αναδιοργάνωση και σοβαρή ενίσχυση του στρατού και του στόλου, την ταχύρρυθμη
+        ανάπτυξη της οικονομίας της χώρας, ιδίως της βιομηχανίας και των συγκοινωνιών.
+        Η μεγαλήβολη αυτή πολιτική υπαγορεύθηκε από την επιδίωξη να αποκτήσει η Ελλάς
+        έγκαιρα την απαιτούμενη ισχύ, ώστε να μπορεί να επιτύχει την ικανοποίηση των
+        εθνικών δικαίων. Ο τρόπος όμως εφαρμογής της πολιτικής αυτής, υπαγορευμένος από
+        το σύντονο ρυθμό της, περιείχε στοιχεία υπονομευτικά της επιτυχίας της. Η
+        χρηματοδότησή της έγινε με υπερδανεισμό και με υπερφορολόγηση, που μάλιστα
+        έπληξε τις οικονομικά ασθενέστερες τάξεις. [...] Η Ελλάς οδηγήθηκε τελικά στην
+        πτώχευση του 1893, πλήγμα βαρύτατο για τη χώρα, με συνέπειες πολλαπλά επιζήμιες.
+        Ωστόσο, η ανορθωτική προσπάθεια του Τρικούπη άφησε σπουδαία επιτεύγματα, όπως
+        προπάντων η διώρυγα της Κορίνθου, οι σιδηρόδρομοι, οι νέοι δρόμοι, εγγειοβελτιωτικά
+        και άλλα τεχνικά έργα, η ανάπτυξη της βιομηχανίας [...] καθώς και η ενίσχυση
+        των ενόπλων δυνάμεων της χώρας με τη λήψη πολλών θετικών μέτρων.»
+      </p>
+      <p class="source-ref">
+        <em>Α. Δεσποτόπουλος, «Εισαγωγή», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, 1977.</em>
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή Β – Ο Deschamps για τον Τρικούπη και τη λαϊκή δυσαρέσκεια</summary>
+      <p class="source-text">
+        «Εδώ και μερικά χρόνια, η πολιτική ιστορία της Ελλάδας περιορίζεται σε ένα είδος
+        εναλλαγής ανάμεσα στα κόμματα του Τρικούπη και του Δηλιγιάννη.
+      </p>
+      <p class="source-text">
+        Ο κ. Τρικούπης, που έχει διατελέσει πολλές φορές πρωθυπουργός, είναι ένας ψυχρός,
+        λιγομίλητος, εργατικός άνθρωπος, Έλληνας στην καταγωγή και στην ψυχή, Άγγλος στη
+        μόρφωση, τη συμπεριφορά και την εμφάνιση. Οι αμερόληπτοι συμφωνούν ότι είναι χωρίς
+        αμφιβολία ο πιο αξιόλογος άντρας της σύγχρονης Ελλάδας. Οι ίδιοι οι εχθροί του
+        τιμούν το ζήλο και την εργατικότητα του.
+      </p>
+      <p class="source-text">
+        Η αντιπάθεια που τρέφουν γι' αυτόν κάποιοι συμπατριώτες του οφείλεται σε πολλά
+        γενικά αίτια, που είναι εύκολο να εντοπιστούν. Οι μορφωμένοι Έλληνες, αυτοί που
+        γνωρίζουν την επιθυμία του να ευεργετεί, το πάθος του για εργασία, την αφοσίωση του
+        στα κοινά, του δίνουν εκ των προτέρων τις ψήφους τους. Δε συμβαίνει όμως το ίδιο με
+        τη λαϊκή τάξη, που είναι και η πιο πολυάριθμη. Για εθνικές αναγκαιότητες, που ο
+        λαός δεν καταλαβαίνει καθόλου, οι φόροι, επί κυβερνήσεως του κ. Τρικούπη, ήταν πολύ
+        βαρείς: το κρασί ήταν ακριβό, το πετρέλαιο ήταν ακριβό, τα τελωνειακά τέλη
+        ανέβαζαν ασταμάτητα τις τιμές των προϊόντων καθημερινής κατανάλωσης, υπήρχε
+        νομισματική κρίση. Γιατί, σε όλες τις χώρες του κόσμου, ο μέσος άνθρωπος ανάγει
+        λιγάκι την πολιτική σε ζήτημα κατσαρόλας.»
+      </p>
+      <p class="source-ref">
+        <em>G. Deschamps, Η Ελλάδα σήμερα. Οδοιπορικό 1890, Τροχαλία, Αθήνα 1992.</em>
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή Γ – Για τους αγρότες και τα «έργα που δεν έγιναν» (Ρέπουλης)</summary>
+      <p class="source-text">
+        «Πράγματι η Πολιτεία ημών καθυστέρησεν εις την παροχήν τοιούτου φωτός. Ούτε η
+        αναγκαία εις τους γεωργικούς πληθυσμούς θεωρητική και πρακτική διδασκαλία προς
+        βελτίωσιν και των οικονομικών και των τεχνικών όρων της παραγωγής, κατά τας
+        υπαγορεύσεις της επιστήμης εγένετο, ούτε τα αναγκαία δημόσια έργα προς επικουρίαν
+        των γεωργικών πληθυσμών εξετελέσθησαν, ούτε έργα διευθετήσεως ποταμών και
+        χειμάρρων, και έργα αρδεύσεως, και έργα αποξηράνσεως ελών και εξυγιάνσεως
+        συνετελέσθησαν όσα απαιτούσιν αι ανάγκαι του τόπου, ούτε επιστημονική διδασκαλία
+        εις την καλλιέργειαν της γης, την δενδροκομίαν, την οπωροκομίαν, την κηπουρικήν,
+        και εις την κτηνοτροφίαν και γαλακτοκομίαν και πτηνοτροφίαν και μελισσοκομίαν
+        και σηροτροφίαν εγένετο η αναγκαία και κατά τρόπον σκόπιμον και αποτελεσματικόν.»
+      </p>
+      <p class="source-ref">
+        <em>Εμμ. Ρέπουλης, Μελέτη μετά σχεδίου νόμου περί μεταναστεύσεως, Αθήναι 1912.</em>
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή Δ – Ο 19ος αιώνας και η καθημερινή ζωή (Τσοκόπουλος)</summary>
+      <p class="source-text">
+        «Ο 19ος αιώνας και ιδιαίτερα οι τρεις τελευταίες δεκαετίες του αποτέλεσαν για
+        την Ελλάδα μια εποχή ριζικών αλλαγών, αισθητών και στην καθημερινή ζωή των
+        ανθρώπων. Πέρα από το μέγιστο γεγονός της ίδρυσης και της οργάνωσης του
+        ελληνικού κράτους, το οποίο, σταδιακά αλλά σταθερά, ενέτασσε στις λειτουργίες
+        του όσους βρίσκονταν μέσα στα διαρκώς εκτεινόμενα όριά του, ο άνθρωπος της
+        Ελλάδας του 19ου αιώνα ήρθε σε επαφή με τα αποτελέσματα της βιομηχανικής
+        επανάστασης, δηλαδή με ορισμένα πρωτοφανή γι' αυτόν φαινόμενα, αντικείμενα και
+        έννοιες. Το γεγονός ότι αυτά συνυπήρξαν για ένα μεγάλο διάστημα με τις
+        κληρονομιές της οθωμανικής κοινωνίας έκανε την αντίθεση πιο έκδηλη.»
+      </p>
+      <p class="source-ref">
+        <em>Δ. Τσοκόπουλος (αναφορά από σχολικό βιβλίο), για την καθημερινή ζωή στον 19ο αιώνα.</em>
+      </p>
+    </details>
+
+    <details class="source-block">
+      <summary>Πηγή Ε – Εργάτες, απεργίες και συνθήκες εργασίας (Αγριαντώνη)</summary>
+      <p class="source-text">
+        «[...] Τις απεργίες αυτές τις πυροδοτούσαν οι επίπονες συνθήκες εργασίας και τα
+        συχνά ατυχήματα. Κορυφώθηκαν στην απεργία του 1896, που υπήρξε μαζική,
+        κράτησε 15 ημέρες και τελικά κατεστάλη από τη χωροφυλακή και το ιππικό.»
+      </p>
+      <p class="source-ref">
+        <em>Χ. Αγριαντώνη, «Η ελληνική οικονομία. Η συγκρότηση του ελληνικού καπιταλισμού, 1871–1909»,
+        στο Β. Παναγιωτόπουλος (επιμ.), Ιστορία του Νέου Ελληνισμού, 2003.</em>
+      </p>
+    </details>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τράπεζα επιχειρημάτων ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Τράπεζα επιχειρημάτων -->
+  <section class="card step">
+    <h2>Βήμα 5: Τράπεζα επιχειρημάτων – Ποιος κερδίζει από τον εκσυγχρονισμό;</h2>
+    <p>
+      Οι δύο βασικές ομάδες προετοιμάζουν 3–5 βασικά επιχειρήματα. Κάθε επιχείρημα
+      καλό είναι να έχει την ίδια δομή:
+    </p>
+    <p class="muted">
+      <strong>Επιχείρημα 1</strong><br>
+      Σύντομη διατύπωση επιχειρήματος...<br>
+      Στήριξη από το κείμενο (παράθεμα ή παραφράση από βιβλίο / πηγές)...<br>
+      Σύνδεση με σήμερα (π.χ. σύγχρονα διλήμματα για έργα, φόρους, δάνεια, κοινωνική δικαιοσύνη).
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>🟢 Επιχειρήματα Ομάδας Τρικούπη</h3>
+        <p class="muted">
+          Ποια επιχειρήματα υποστηρίζουν ότι ο εκσυγχρονισμός του Τρικούπη ήταν
+          αναγκαίος και ωφέλιμος για τη χώρα; Χρησιμοποιήστε συγκεκριμένα στοιχεία
+          (έργα, στρατός, οικονομία, εθνικοί στόχοι) από το βιβλίο και τις πηγές.
+        </p>
+        <div id="sideA-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('sideA')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+
+      <div>
+        <h3>🔵 Επιχειρήματα Ομάδας Δηλιγιάννη</h3>
+        <p class="muted">
+          Ποια επιχειρήματα υποστηρίζουν ότι η πολιτική Τρικούπη ήταν υπερβολικά
+          βαριά για τον λαό και ότι η γραμμή Δηλιγιάννη ήταν πιο δίκαιη;
+          Σκεφτείτε φόρους, ακρίβεια, κοινωνικές αντιδράσεις, αγρότες και εργάτες.
+        </p>
+        <div id="sideB-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('sideB')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printArguments()">🖨️ Αποθήκευση / Εκτύπωση επιχειρημάτων</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Σύγχρονα σενάρια ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Σύγχρονα σενάρια -->
+  <section class="card step">
+    <h2>Βήμα 6: Σύγχρονα σενάρια – «Πρόοδος» και κοινωνικό κόστος σήμερα;</h2>
+    <p>
+      Τώρα μεταφέρετε τη λογική των επιλογών Τρικούπη και Δηλιγιάννη σε
+      σύγχρονα, φανταστικά σενάρια. Σκοπός είναι να δούμε πώς επανέρχονται
+      διλήμματα τύπου:
+      <strong>μεγάλα έργα ή ελάφρυνση φόρων;</strong>,
+      <strong>δάνεια για ανάπτυξη ή φόβος χρέους;</strong>,
+      <strong>κέρδη για όλους ή άνισες ωφέλειες;</strong>
+    </p>
+
+    <button id="phrase-bank-toggle" class="small secondary no-print" type="button" onclick="togglePhraseBank()">
+      🗣️ Φράσεις για διατύπωση επιχειρημάτων
+    </button>
+
+    <div id="phrase-bank" class="phrase-bank no-print" style="display:none;">
+      <h4>Φράσεις για την Ομάδα Τρικούπη (υπέρ εκσυγχρονισμού)</h4>
+      <ul>
+        <li>«Χωρίς επενδύσεις σε έργα και υποδομές, η χώρα δεν μπορεί να προχωρήσει».</li>
+        <li>«Κάποιες θυσίες στο παρόν μπορεί να φέρουν μεγαλύτερη ευημερία στο μέλλον».</li>
+        <li>«Ο εκσυγχρονισμός βοηθά τη χώρα να σταθεί ισότιμα δίπλα σε άλλες ευρωπαϊκές δυνάμεις».</li>
+      </ul>
+
+      <h4>Φράσεις για την Ομάδα Δηλιγιάννη (υπέρ ελάφρυνσης του λαού)</h4>
+      <ul>
+        <li>«Δεν μπορεί η “πρόοδος” να χτίζεται μόνο πάνω στην επιβάρυνση των πιο αδύναμων».</li>
+        <li>«Η πολιτική πρέπει πρώτα να προστατεύει την καθημερινή ζωή του απλού ανθρώπου».</li>
+        <li>«Αν οι φόροι και τα δάνεια γίνουν δυσβάσταχτα, η κοινωνία αντιδρά και η πολιτική αποτυγχάνει».</li>
+      </ul>
+
+      <h4>Ουδέτερες / συνθετικές φράσεις</h4>
+      <ul>
+        <li>«Κάθε επιλογή ανάπτυξης έχει και κέρδη και απώλειες – χρειάζεται να δούμε ποιος κερδίζει και ποιος χάνει».</li>
+        <li>«Σημασία έχει να εξετάζουμε τόσο τα έργα όσο και τις κοινωνικές συνέπειες».</li>
+        <li>«Η ιστορία μάς βοηθά να μιλάμε πιο ψύχραιμα για σημερινά οικονομικά διλήμματα».</li>
+      </ul>
+    </div>
+
+    <!-- Σενάριο 1 -->
+    <details class="scenario" data-sidea-id="scenario1-sideA" data-sideb-id="scenario1-sideB">
+      <summary>🏗️ Σενάριο 1 – Μεγάλο έργο, μεγάλος λογαριασμός</summary>
+      <p class="scenario-description">
+        Μια χώρα σχεδιάζει την κατασκευή ενός μεγάλου έργου υποδομής (π.χ. νέος
+        αυτοκινητόδρομος ή σιδηροδρομική γραμμή υψηλής ταχύτητας) που θα
+        μειώσει τον χρόνο μετακινήσεων και θα ενισχύσει το εμπόριο. Για να
+        γίνει το έργο, η κυβέρνηση προτείνει αύξηση φόρων και νέο δάνειο.
+        Μέρος της κοινωνίας ενθουσιάζεται, άλλοι φοβούνται την αύξηση του
+        χρέους και της καθημερινής ακρίβειας.
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική «λογικής Τρικούπη»</h4>
+          <textarea id="scenario1-sideA" placeholder="Πώς θα υποστήριζε η λογική Τρικούπη το μεγάλο έργο; Ποια μακροπρόθεσμα οφέλη θα τόνιζε;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική «λογικής Δηλιγιάννη»</h4>
+          <textarea id="scenario1-sideB" placeholder="Πώς θα υπογράμμιζε η λογική Δηλιγιάννη τα βάρη για τον λαό; Ποιοι θα δυσκολεύονταν περισσότερο;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 2 -->
+    <details class="scenario" data-sidea-id="scenario2-sideA" data-sideb-id="scenario2-sideB">
+      <summary>💶 Σενάριο 2 – Δάνειο για «ανάπτυξη» ή φόβος χρέους;</summary>
+      <p class="scenario-description">
+        Μια κυβέρνηση συζητά να πάρει μεγάλο δάνειο από διεθνείς τράπεζες, με
+        αντάλλαγμα μια δέσμη μέτρων: ιδιωτικοποιήσεις, περικοπές δαπανών, αύξηση
+        ορισμένων φόρων. Υπόσχεται ότι έτσι θα έρθουν επενδύσεις και ανάπτυξη.
+        Αντίπαλοι υποστηρίζουν ότι η χώρα θα χάσει μέρος της οικονομικής της
+        αυτονομίας και ότι οι πιο αδύναμοι θα πληρώσουν το μεγαλύτερο κόστος.
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική «λογικής Τρικούπη»</h4>
+          <textarea id="scenario2-sideA" placeholder="Ποια επιχειρήματα θα έδινε κάποιος που πιστεύει στην ανάγκη δανείων και θυσιών για την πρόοδο;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική «λογικής Δηλιγιάννη»</h4>
+          <textarea id="scenario2-sideB" placeholder="Πώς θα τόνιζε κάποιος τα ρίσκα του χρέους και τις συνέπειες για τους πιο αδύναμους;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 3 -->
+    <details class="scenario" data-sidea-id="scenario3-sideA" data-sideb-id="scenario3-sideB">
+      <summary>🌾 Σενάριο 3 – Ποιοι μένουν «εκτός» εκσυγχρονισμού;</summary>
+      <p class="scenario-description">
+        Μια χώρα επενδύει έντονα στις πόλεις: νέες συγκοινωνίες, κτίρια,
+        τεχνολογικές υποδομές. Στην ύπαιθρο, όμως, οι αγροτικοί πληθυσμοί
+        παραπονιούνται ότι δεν έχουν επαρκές αρδευτικό δίκτυο, δρόμους ή
+        τεχνική υποστήριξη για τις καλλιέργειες. Πολλοί νέοι σκέφτονται τη
+        μετανάστευση στο εξωτερικό.
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική «λογικής Τρικούπη»</h4>
+          <textarea id="scenario3-sideA" placeholder="Τι θα έλεγε μια πολιτική που δίνει προτεραιότητα στα μεγάλα έργα και στις πόλεις; Τι θα υποσχόταν για το μέλλον;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική «λογικής Δηλιγιάννη»</h4>
+          <textarea id="scenario3-sideB" placeholder="Πώς θα έβαζε στο κέντρο τους αγρότες και τις ανάγκες της υπαίθρου; Τι θα απαιτούσε από το κράτος;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 4 -->
+    <details class="scenario" data-sidea-id="scenario4-sideA" data-sideb-id="scenario4-sideB">
+      <summary>✏️ Σενάριο 4 – Δικό μας παράδειγμα «προόδου» και αντίδρασης</summary>
+      <p class="scenario-description">
+        Η τάξη δημιουργεί ένα δικό της παράδειγμα, από το σχολείο, τη γειτονιά
+        ή τη χώρα: μια μεγάλη αλλαγή ή «βελτίωση» (π.χ. νέο κτίριο, νέα
+        τεχνολογία, νέο σύστημα αξιολόγησης) που παρουσιάζεται ως πρόοδος,
+        αλλά προκαλεί αντιδράσεις σε κάποιες ομάδες.
+      </p>
+      <textarea id="scenario4-description" placeholder="Περιγράψτε σύντομα το δικό σας σενάριο: ποια αλλαγή γίνεται, ποιοι κερδίζουν, ποιοι αντιδρούν και γιατί;"></textarea>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική «λογικής Τρικούπη»</h4>
+          <textarea id="scenario4-sideA" placeholder="Πώς θα δικαιολογούσε αυτή την αλλαγή κάποιος που πιστεύει στην ταχεία πρόοδο και στα μεγάλα βήματα;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική «λογικής Δηλιγιάννη»</h4>
+          <textarea id="scenario4-sideB" placeholder="Πώς θα έδινε έμφαση στο κόστος για όσους/όσες δυσκολεύονται; Τι προτάσεις θα έκανε;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printScenarios()">🖨️ Αποθήκευση / Εκτύπωση σεναρίων</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Debate &amp; χρονόμετρο ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 7 – Debate -->
+  <section class="card step">
+    <h2>Βήμα 7: Debate – Εκσυγχρονισμός ή προστασία από τα βάρη;</h2>
+    <p>
+      Ακολουθεί το debate σε 2–3 γύρους: βασικά επιχειρήματα, ανταπάντηση,
+      καταληκτικές δηλώσεις. Ο χρόνος του/της κάθε ομιλητή/τριας ρυθμίζεται
+      από το χρονόμετρο. Οι ομάδες χρησιμοποιούν στοιχεία από το βιβλίο,
+      τις πηγές και τα σενάρια που δουλέψατε.
+    </p>
+
+    <h3>Χρονόμετρο</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="3">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+    </div>
+
+    <div class="timer-container">
+      <div class="speaker-label">
+        <span>Τώρα μιλά:</span>
+        <select id="speaker-select">
+          <option value="Τρικούπης">🟢 Ομάδα Τρικούπη</option>
+          <option value="Δηλιγιάννης">🔵 Ομάδα Δηλιγιάννη</option>
+        </select>
+      </div>
+      <div class="timer-display" id="timer-display">03:00</div>
+      <div class="timer-controls">
+        <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+        <button class="small secondary" type="button" onclick="pauseTimer()">⏸ Παύση</button>
+        <button class="small secondary" type="button" onclick="resetTimer()">⏹ Επαναφορά</button>
+      </div>
+      <div class="timer-status" id="timer-status">Έτοιμο για έναρξη.</div>
+    </div>
+
+    <h3>Rubric κριτών/τριών</h3>
+    <p class="muted">
+      Οι κριτές/τριες βάζουν 1–4 σε κάθε κριτήριο και για τις δύο ομάδες.
+    </p>
+
+    <div class="rubric-table">
+      <div class="rubric-row header">
+        <div>Κριτήριο</div>
+        <div class="rubric-col-label">🟢 Τρικούπης (1–4)</div>
+        <div class="rubric-col-label">🔵 Δηλιγιάννης (1–4)</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Χρησιμοποίησε η ομάδα συγκεκριμένα ιστορικά στοιχεία (ημερομηνίες, γεγονότα, πηγές);</div>
+        <div><input class="rubric-input rubric-input-sideA" type="number" min="1" max="4" id="rubric-sideA-1"></div>
+        <div><input class="rubric-input rubric-input-sideB" type="number" min="1" max="4" id="rubric-sideB-1"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Σύνδεσε τα επιχειρήματα με τις συνέπειες για την ελληνική κοινωνία (π.χ. φόροι, έργα, αγρότες, εργάτες);</div>
+        <div><input class="rubric-input rubric-input-sideA" type="number" min="1" max="4" id="rubric-sideA-2"></div>
+        <div><input class="rubric-input rubric-input-sideB" type="number" min="1" max="4" id="rubric-sideB-2"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Τήρησε σαφή και σεβαστό λόγο χωρίς προσωπικές επιθέσεις ή σύγχρονους κομματικούς χαρακτηρισμούς;</div>
+        <div><input class="rubric-input rubric-input-sideA" type="number" min="1" max="4" id="rubric-sideA-3"></div>
+        <div><input class="rubric-input rubric-input-sideB" type="number" min="1" max="4" id="rubric-sideB-3"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Διατύπωσε σαφές συμπέρασμα για το δίλημμα «εκσυγχρονισμός με βάρη ή προστασία του λαού;»;</div>
+        <div><input class="rubric-input rubric-input-sideA" type="number" min="1" max="4" id="rubric-sideA-4"></div>
+        <div><input class="rubric-input rubric-input-sideB" type="number" min="1" max="4" id="rubric-sideB-4"></div>
+      </div>
+    </div>
+
+    <div class="rubric-summary" id="rubric-summary">
+      <strong>Σύνοψη rubric:</strong>
+      <span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>
+    </div>
+    <div class="rubric-bar">
+      <div class="rubric-bar-fill" id="rubric-bar-fill"></div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.7rem;">
+      <button class="small" type="button" onclick="updateRubricSummary()">🔍 Υπολογισμός συνολικής βαθμολογίας</button>
+      <button class="small secondary" type="button" onclick="printRound()">🖨️ Εκτύπωση μόνο rubric</button>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τελική ψηφοφορία ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 8 – Τελική ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 8: Τελική ψηφοφορία – Άλλαξε η γνώμη μας;</h2>
+    <p>
+      Μετά το debate, η τάξη ψηφίζει ξανά για το ίδιο ερώτημα:
+      <strong>«Ποια πολιτική θεωρείς τώρα πιο συμφέρουσα για την Ελλάδα εκείνης της εποχής;»</strong>
+      Έτσι φαίνεται αν και πώς επηρέασε η συζήτηση τις απόψεις.
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ της πολιτικής Τρικούπη (μετά)</strong>
+        <input type="number" id="post-sideA" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ της πολιτικής Δηλιγιάννη (μετά)</strong>
+        <input type="number" id="post-sideB" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η (μετά)</strong>
+        <input type="number" id="post-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePostVote()">Υπολογισμός &amp; σύγκριση</button>
+
+    <div id="post-results" class="vote-results"></div>
+    <div id="post-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Προφίλ τάξης ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 9 – Προφίλ & συμπέρασμα -->
+  <section class="card step">
+    <h2>Βήμα 9: Προφίλ τάξης – Πρόοδος, βάρη και κοινωνική δικαιοσύνη</h2>
+    <p>
+      Τώρα η τάξη απαντά σε 4 δηλώσεις (κλίμακα 1–5). Στόχος είναι να
+      καταγράψουμε συνοπτικά πώς βλέπετε:
+      <strong>τον εκσυγχρονισμό</strong>,
+      <strong>τη φορολογία και τα βάρη</strong>,
+      <strong>τις κοινωνικές ανισότητες</strong>
+      και τη
+      <strong>χρησιμότητα της ιστορίας</strong>.
+    </p>
+    <p class="muted">
+      1 = Διαφωνώ απόλυτα, 2 = Μάλλον διαφωνώ, 3 = Ούτε συμφωνώ ούτε διαφωνώ,
+      4 = Μάλλον συμφωνώ, 5 = Συμφωνώ απόλυτα.
+      Για κάθε δήλωση σημειώστε πόσοι/πόσες μαθητές/τριες διάλεξαν κάθε αριθμό.
+    </p>
+
+    <!-- Δήλωση 1 -->
+    <div class="poll-block">
+      <strong>1. Στάση απέναντι στον εκσυγχρονισμό με θυσίες</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Πιστεύω ότι τα μεγάλα έργα και ο εκσυγχρονισμός αξίζουν,
+        ακόμη κι αν αυξάνονται οι φόροι και χρειάζονται δάνεια».</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="alliances-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="alliances-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="alliances-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="alliances-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="alliances-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 2 -->
+    <div class="poll-block">
+      <strong>2. Προτεραιότητα στην προστασία των πιο αδύναμων</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Πιστεύω ότι η πολιτική πρέπει πρώτα να προστατεύει τις
+        πιο αδύναμες κοινωνικές ομάδες, ακόμη κι αν αυτό σημαίνει πιο αργά
+        βήματα εκσυγχρονισμού».</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="neutrality-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="neutrality-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="neutrality-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="neutrality-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="neutrality-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 3 -->
+    <div class="poll-block">
+      <strong>3. Ανισότητες και «πρόοδος»</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Νιώθω ότι η “πρόοδος” δεν είναι ίδια για όλους – κάποιοι
+        κερδίζουν πολύ, άλλοι λίγο ή και χάνουν».</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="division-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="division-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="division-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="division-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="division-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 4 -->
+    <div class="poll-block">
+      <strong>4. Ρόλος της ιστορίας στη σκέψη μας</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Με βοηθά να μελετώ περιόδους όπως Τρικούπης–Δηλιγιάννης,
+        για να καταλαβαίνω καλύτερα σημερινές συζητήσεις για ανάπτυξη, χρέος
+        και κοινωνική δικαιοσύνη».</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="history-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="history-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="history-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="history-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="history-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="computeCitizenPoll()">📊 Υπολογισμός μικρού προφίλ της τάξης</button>
+    <div id="poll-results" class="muted" style="margin-top:0.4rem;"></div>
+
+    <hr style="margin:1rem 0; border:none; border-top:1px dashed #cfd8dc;">
+
+    <p>
+      Μετά τον υπολογισμό, μπορείτε, αν θέλετε, να «πειράξετε» ελαφρά τους δείκτες
+      ώστε να αποτυπώνουν και τη συζήτηση που προηγήθηκε στο debate.
+    </p>
+
+    <div id="citizen-sliders">
+      <div class="range-row">
+        <label>
+          <span>Τάση της τάξης υπέρ εκσυγχρονισμού με θυσίες</span>
+          <span id="val-alliances">50</span>
+        </label>
+        <input type="range" id="range-alliances" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Τάση της τάξης υπέρ προτεραιότητας στους πιο αδύναμους</span>
+          <span id="val-neutrality">50</span>
+        </label>
+        <input type="range" id="range-neutrality" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Ευαισθησία απέναντι στις κοινωνικές ανισότητες</span>
+          <span id="val-division">50</span>
+        </label>
+        <input type="range" id="range-division" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Πίστη στη χρησιμότητα της ιστορικής γνώσης</span>
+          <span id="val-history">50</span>
+        </label>
+        <input type="range" id="range-history" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+    </div>
+
+    <div id="citizen-summary" class="card" style="margin-top:0.7rem; padding:0.7rem 0.8rem; border-style:dashed;">
+      <p class="muted">
+        Εδώ θα εμφανίζεται μια σύντομη λεκτική σύνοψη του μικρού προφίλ της τάξης
+        σχετικά με εκσυγχρονισμό, κοινωνικό κόστος, ανισότητες και ιστορική σκέψη.
+      </p>
+    </div>
+
+    <h3>Συλλογικό συμπέρασμα της τάξης</h3>
+    <textarea id="class-summary" placeholder="2–3 προτάσεις: Τι μάθαμε από τη μελέτη της περιόδου Τρικούπης–Δηλιγιάννη;
+Τι κρατάμε για τα διλήμματα ανάμεσα σε εκσυγχρονισμό, φόρους, δάνεια και κοινωνική δικαιοσύνη;"></textarea>
+
+    <button class="small no-print" type="button" onclick="printResults()">🖨️ Αποθήκευση / Εκτύπωση συνολικών αποτελεσμάτων</button>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+    </div>
+  </section>
+</main>
+
+<div id="print-summary"></div>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // --- Πλοήγηση βημάτων ---
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentStep = 0;
+
+  function buildStepDots() {
+    stepIndicator.innerHTML = '';
+    steps.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.className = 'step-dot' + (index === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToStep(index));
+      stepIndicator.appendChild(dot);
+    });
+  }
+
+  function updateStepDots() {
+    const dots = stepIndicator.querySelectorAll('.step-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentStep);
+    });
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === index);
+    });
+    currentStep = index;
+    updateStepDots();
+  }
+
+  function goToStep(index) {
+    showStep(index);
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('[data-next]')) {
+      e.preventDefault();
+      showStep(currentStep + 1);
+    } else if (e.target.matches('[data-prev]')) {
+      e.preventDefault();
+      showStep(currentStep - 1);
+    }
+  });
+
+  buildStepDots();
+
+  // --- Προ-ψηφοφορία & τελική ψηφοφορία ---
+  let preVote = { sideA: 0, sideB: 0, unsure: 0 };
+
+  function calculatePreVote() {
+    const a = parseInt(document.getElementById('pre-sideA').value) || 0;
+    const b = parseInt(document.getElementById('pre-sideB').value) || 0;
+    const u = parseInt(document.getElementById('pre-unsure').value) || 0;
+    const total = a + b + u;
+
+    preVote = { sideA: a, sideB: b, unsure: u };
+
+    const resEl = document.getElementById('pre-results');
+    const chartEl = document.getElementById('pre-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pb = ((b / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Υπέρ πολιτικής Τρικούπη: <strong>${a}</strong> (${pa}%), ` +
+      `Υπέρ πολιτικής Δηλιγιάννη: <strong>${b}</strong> (${pb}%), ` +
+      `Δεν παίρνουν θέση: <strong>${u}</strong> (${pu}%).`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Τρικούπης (πριν)', pa, 'side-a'));
+    chartEl.appendChild(makeBarRow('Δηλιγιάννης (πριν)', pb, 'side-b'));
+    chartEl.appendChild(makeBarRow('Δεν παίρνουν θέση (πριν)', pu, 'unsure'));
+  }
+
+  function calculatePostVote() {
+    const a = parseInt(document.getElementById('post-sideA').value) || 0;
+    const b = parseInt(document.getElementById('post-sideB').value) || 0;
+    const u = parseInt(document.getElementById('post-unsure').value) || 0;
+    const total = a + b + u;
+
+    const resEl = document.getElementById('post-results');
+    const chartEl = document.getElementById('post-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pb = ((b / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    const diffA = a - preVote.sideA;
+    const diffB = b - preVote.sideB;
+    const diffU = u - preVote.unsure;
+
+    function diffText(v) {
+      if (v > 0) return `(+${v})`;
+      if (v < 0) return `(${v})`;
+      return '(καμία μεταβολή)';
+    }
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Υπέρ πολιτικής Τρικούπη: <strong>${a}</strong> (${pa}%) ${diffText(diffA)}, ` +
+      `Υπέρ πολιτικής Δηλιγιάννη: <strong>${b}</strong> (${pb}%) ${diffText(diffB)}, ` +
+      `Δεν παίρνουν θέση: <strong>${u}</strong> (${pu}%) ${diffText(diffU)}.`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Τρικούπης (μετά)', pa, 'side-a'));
+    chartEl.appendChild(makeBarRow('Δηλιγιάννης (μετά)', pb, 'side-b'));
+    chartEl.appendChild(makeBarRow('Δεν παίρνουν θέση (μετά)', pu, 'unsure'));
+  }
+
+  function makeBarRow(label, perc, cls) {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'bar-label';
+    labelEl.textContent = label;
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    if (cls === 'side-b') fill.classList.add('side-b');
+    if (cls === 'unsure') fill.classList.add('unsure');
+    fill.style.width = perc + '%';
+
+    const val = document.createElement('div');
+    val.className = 'bar-value';
+    val.textContent = perc + '%';
+
+    track.appendChild(fill);
+    row.appendChild(labelEl);
+    row.appendChild(track);
+    row.appendChild(val);
+    return row;
+  }
+
+  // --- Χρονόμετρο Debate ---
+  let timerInterval = null;
+  let remainingSeconds = 180;
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+    const seconds = (remainingSeconds % 60).toString().padStart(2, '0');
+    document.getElementById('timer-display').textContent = `${minutes}:${seconds}`;
+  }
+
+  function startTimer() {
+    const minutes = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const seconds = parseInt(document.getElementById('timer-seconds').value) || 0;
+    if (!timerInterval && remainingSeconds === 0) {
+      remainingSeconds = minutes * 60 + seconds;
+      updateTimerDisplay();
+    }
+    if (!timerInterval) {
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('timer-status').textContent = 'Τέλος χρόνου!';
+        }
+      }, 1000);
+      document.getElementById('timer-status').textContent = 'Το χρονόμετρο τρέχει...';
+    }
+  }
+
+  function pauseTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-status').textContent = 'Παύση.';
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    const minutes = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const seconds = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = minutes * 60 + seconds;
+    updateTimerDisplay();
+    document.getElementById('timer-status').textContent = 'Έτοιμο για έναρξη.';
+  }
+
+  updateTimerDisplay();
+
+  // --- Rubric ---
+  function gatherRoundStats() {
+    const aInputs = document.querySelectorAll('.rubric-input-sideA');
+    const bInputs = document.querySelectorAll('.rubric-input-sideB');
+
+    let totalA = 0;
+    let totalB = 0;
+    let countA = 0;
+    let countB = 0;
+
+    aInputs.forEach(input => {
+      const val = parseInt(input.value);
+      if (!isNaN(val)) {
+        totalA += val;
+        countA++;
+      }
+    });
+
+    bInputs.forEach(input => {
+      const val = parseInt(input.value);
+      if (!isNaN(val)) {
+        totalB += val;
+        countB++;
+      }
+    });
+
+    return {
+      totalA,
+      totalB,
+      countA,
+      countB,
+      any: countA > 0 || countB > 0
+    };
+  }
+
+  function updateRubricSummary() {
+    const stats = gatherRoundStats();
+    const summaryEl = document.getElementById('rubric-summary');
+    const fillEl = document.getElementById('rubric-bar-fill');
+    const maxPerSide = 4 * 4;
+
+    if (!stats.any) {
+      summaryEl.innerHTML = '<strong>Σύνοψη rubric:</strong> <span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>';
+      fillEl.style.width = '50%';
+      return;
+    }
+
+    const totalA = stats.totalA;
+    const totalB = stats.totalB;
+    const totalAll = totalA + totalB;
+
+    let winner;
+    if (totalA > totalB) winner = 'Ομάδα Τρικούπη';
+    else if (totalB > totalA) winner = 'Ομάδα Δηλιγιάννη';
+    else winner = 'Ισοπαλία';
+
+    summaryEl.innerHTML =
+      `<strong>Σύνοψη rubric:</strong> ` +
+      `Συνολική βαθμολογία Ομάδας Τρικούπη: <strong>${totalA}</strong> / ${maxPerSide} &nbsp;–&nbsp; ` +
+      `Συνολική βαθμολογία Ομάδας Δηλιγιάννη: <strong>${totalB}</strong> / ${maxPerSide}. ` +
+      `<br>Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.`;
+
+    if (totalAll > 0 && fillEl) {
+      const percentA = (totalA / totalAll) * 100;
+      fillEl.style.width = percentA.toFixed(1) + '%';
+    }
+  }
+
+  function printRound() {
+    const container = document.getElementById('print-summary');
+    const stats = gatherRoundStats();
+
+    let html = '';
+    html += '<h1>Εκσυγχρονισμός και κοινωνία – Βαθμολογία κριτών/τριών (γύρος debate)</h1>';
+
+    const maxPerSide = 4 * 4;
+    if (!stats.any) {
+      html += '<p>Δεν έχουν καταγραφεί ακόμη βαθμολογίες για τον γύρο.</p>';
+    } else {
+      let winner;
+      if (stats.totalA > stats.totalB) winner = 'Ομάδα Τρικούπη';
+      else if (totalB > totalA) winner = 'Ομάδα Δηλιγιάννη';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Συνολική εικόνα</h2>';
+      html += `<p>Συνολική βαθμολογία Ομάδας Τρικούπη: <strong>${stats.totalA}</strong> / ${maxPerSide}.<br>`;
+      html += `Συνολική βαθμολογία Ομάδας Δηλιγιάννη: <strong>${stats.totalB}</strong> / ${maxPerSide}.<br>`;
+      html += `Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.</p>`;
+
+      const totalAll = stats.totalA + stats.totalB;
+      if (totalAll > 0) {
+        const percentA = (stats.totalA / totalAll) * 100;
+        const percentB = 100 - percentA;
+        html += `<p>Ποσοστό στη συνολική βαθμολογία: Ομάδα Τρικούπη ${percentA.toFixed(1)}% – Ομάδα Δηλιγιάννη ${percentB.toFixed(1)}%.</p>`;
+      }
+
+      const criteriaTexts = [
+        'Χρησιμοποίησε η ομάδα συγκεκριμένα ιστορικά στοιχεία (ημερομηνίες, γεγονότα, πηγές);',
+        'Σύνδεσε τα επιχειρήματα με τις συνέπειες για την ελληνική κοινωνία;',
+        'Τήρησε ήρεμο, σεβαστικό λόγο χωρίς προσωπικές επιθέσεις;',
+        'Διατύπωσε σαφές συμπέρασμα για το δίλημμα «εκσυγχρονισμός με βάρη ή προστασία του λαού;»;'
+      ];
+
+      html += '<h2>Αναλυτική βαθμολογία ανά κριτήριο</h2>';
+      html += '<ol>';
+      for (let i = 1; i <= 4; i++) {
+        const a = document.getElementById(`rubric-sideA-${i}`)?.value || '';
+        const b = document.getElementById(`rubric-sideB-${i}`)?.value || '';
+        html += `<li><strong>${criteriaTexts[i - 1]}</strong><br>` +
+                `Ομάδα Τρικούπη: ${a || '—'} / 4 &nbsp;–&nbsp; Ομάδα Δηλιγιάννη: ${b || '—'} / 4</li>`;
+      }
+      html += '</ol>';
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Κάρτες επιχειρημάτων ---
+  function addArgumentCard(side) {
+    const containerId = side === 'sideA' ? 'sideA-arguments' : 'sideB-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const index = container.querySelectorAll('.arg-card').length + 1;
+
+    const card = document.createElement('div');
+    card.className = 'arg-card';
+
+    const title = document.createElement('div');
+    title.className = 'arg-card-title';
+    title.textContent = `Επιχείρημα ${index}`;
+    card.appendChild(title);
+
+    const t1 = document.createElement('textarea');
+    t1.placeholder = 'Σύντομη διατύπωση επιχειρήματος...';
+    card.appendChild(t1);
+
+    const t2 = document.createElement('textarea');
+    t2.placeholder = 'Στήριξη από το κείμενο (παράθεμα ή παραφράση από βιβλίο/πηγές)...';
+    card.appendChild(t2);
+
+    const t3 = document.createElement('textarea');
+    t3.placeholder = 'Σύνδεση με σήμερα (π.χ. έργα, φόροι, δάνεια, κοινωνικό κόστος)...';
+    card.appendChild(t3);
+
+    container.appendChild(card);
+  }
+
+  function collectArgumentsForPrint(side) {
+    const containerId = side === 'sideA' ? 'sideA-arguments' : 'sideB-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return [];
+    const cards = container.querySelectorAll('.arg-card');
+    const data = [];
+    cards.forEach(card => {
+      const fields = card.querySelectorAll('textarea');
+      if (!fields.length) return;
+      const parts = Array.from(fields).map(t => t.value.trim()).filter(v => v);
+      if (parts.length) {
+        data.push(parts.join(' — '));
+      }
+    });
+    return data;
+  }
+
+  function printArguments() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Εκσυγχρονισμός και κοινωνία – Τράπεζα Επιχειρημάτων</h1>';
+
+    const sideAItems = collectArgumentsForPrint('sideA');
+    const sideBItems = collectArgumentsForPrint('sideB');
+
+    if (!sideAItems.length && !sideBItems.length) {
+      html += '<p>Δεν έχουν καταγραφεί επιχειρήματα.</p>';
+    } else {
+      if (sideAItems.length) {
+        html += '<h2>Επιχειρήματα Ομάδας Τρικούπη</h2><ol>';
+        sideAItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ol>';
+      }
+      if (sideBItems.length) {
+        html += '<h2>Επιχειρήματα Ομάδας Δηλιγιάννη</h2><ol>';
+        sideBItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ol>';
+      }
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Φράσεις / σενάρια / προφίλ τάξης ---
+  function togglePhraseBank() {
+    const bank = document.getElementById('phrase-bank');
+    const btn = document.getElementById('phrase-bank-toggle');
+    if (!bank || !btn) return;
+    const isHidden = bank.style.display === 'none' || bank.style.display === '';
+    bank.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden
+      ? '🗣️ Απόκρυψη φράσεων'
+      : '🗣️ Φράσεις για διατύπωση επιχειρημάτων';
+  }
+
+  function printScenarios() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Εκσυγχρονισμός και κοινωνία – Σύγχρονα σενάρια</h1>';
+
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+    if (!scenarioDetails.length) {
+      html += '<p>Δεν έχουν καταγραφεί σενάρια.</p>';
+    } else {
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+        const descEls = det.querySelectorAll('.scenario-description');
+
+        let descText = '';
+        descEls.forEach(p => {
+          const t = (p.textContent || '').trim();
+          if (t) {
+            descText += (descText ? ' ' : '') + t;
+          }
+        });
+
+        const sideAId = det.dataset.sideaId;
+        const sideBId = det.dataset.sidebId;
+
+        const sideAText = sideAId
+          ? (document.getElementById(sideAId)?.value || '').trim()
+          : '';
+        const sideBText = sideBId
+          ? (document.getElementById(sideBId)?.value || '').trim()
+          : '';
+
+        html += `<h2>${title}</h2>`;
+        if (descText) {
+          html += `<p>${descText}</p>`;
+        }
+
+        if (index === 3) {
+          const extraDesc = (document.getElementById('scenario4-description')?.value || '').trim();
+          if (extraDesc) {
+            html += '<h3>Περιγραφή σεναρίου από την τάξη</h3>';
+            html += '<p>' + extraDesc.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+
+        if (sideAText || sideBText) {
+          if (sideAText) {
+            html += '<h3>Οπτική «λογικής Τρικούπη»</h3><p>' +
+                    sideAText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (sideBText) {
+            html += '<h3>Οπτική «λογικής Δηλιγιάννη»</h3><p>' +
+                    sideBText.replace(/\n/g, '<br>') + '</p>';
+          }
+        } else {
+          html += '<p><em>Δεν έχουν καταγραφεί ακόμη θέσεις από τις ομάδες.</em></p>';
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  function describeLevel(value) {
+    const v = Number(value);
+    if (v <= 20) return 'πολύ χαμηλή';
+    if (v <= 40) return 'μάλλον χαμηλή';
+    if (v <= 60) return 'μέτρια';
+    if (v <= 80) return 'αρκετά υψηλή';
+    return 'πολύ υψηλή';
+  }
+
+  function updateCitizenProfile() {
+    const alliances = document.getElementById('range-alliances').value;
+    const neutrality = document.getElementById('range-neutrality').value;
+    const division = document.getElementById('range-division').value;
+    const history = document.getElementById('range-history').value;
+
+    document.getElementById('val-alliances').textContent = alliances;
+    document.getElementById('val-neutrality').textContent = neutrality;
+    document.getElementById('val-division').textContent = division;
+    document.getElementById('val-history').textContent = history;
+
+    const summary = document.getElementById('citizen-summary');
+
+    const text =
+      `Η τάξη δείχνει να έχει ${describeLevel(alliances)} τάση υπέρ εκσυγχρονισμού με θυσίες, ` +
+      `${describeLevel(neutrality)} τάση υπέρ προτεραιότητας στους πιο αδύναμους, ` +
+      `${describeLevel(division)} ευαισθησία απέναντι στις κοινωνικές ανισότητες ` +
+      `και ${describeLevel(history)} πίστη στη χρησιμότητα της ιστορικής γνώσης ` +
+      `για να καταλαβαίνουμε σημερινά οικονομικά και κοινωνικά διλήμματα.`;
+
+    summary.innerHTML = `<p>${text}</p>`;
+  }
+
+  function computeCitizenPoll() {
+    const dims = [
+      { key: 'alliances', label: 'Στάση απέναντι στον εκσυγχρονισμό με θυσίες' },
+      { key: 'neutrality', label: 'Προτεραιότητα στους πιο αδύναμους' },
+      { key: 'division', label: 'Ευαισθησία απέναντι στις κοινωνικές ανισότητες' },
+      { key: 'history', label: 'Πίστη στη χρησιμότητα της ιστορίας' }
+    ];
+
+    let summaryText = '';
+
+    dims.forEach(dim => {
+      let total = 0;
+      let weighted = 0;
+      for (let i = 1; i <= 5; i++) {
+        const val = parseInt(document.getElementById(`${dim.key}-${i}`).value) || 0;
+        total += val;
+        weighted += val * i;
+      }
+
+      if (total > 0) {
+        const mean = weighted / total;
+        const sliderVal = Math.round(((mean - 1) / 4) * 100);
+        const clamped = Math.max(0, Math.min(100, sliderVal));
+
+        const rangeEl = document.getElementById('range-' + dim.key);
+        const valEl = document.getElementById('val-' + dim.key);
+        if (rangeEl && valEl) {
+          rangeEl.value = clamped;
+          valEl.textContent = clamped;
+        }
+
+        summaryText += `${dim.label}: μέσος όρος ${mean.toFixed(2)}/5 (N=${total}). `;
+      } else {
+        summaryText += `${dim.label}: δεν καταγράφηκαν απαντήσεις. `;
+      }
+    });
+
+    updateCitizenProfile();
+    const resDiv = document.getElementById('poll-results');
+    resDiv.textContent = summaryText.trim();
+  }
+
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function printResults() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Εκσυγχρονισμός και κοινωνία – Αποτελέσματα Δραστηριότητας</h1>';
+
+    const preText = stripHtml(document.getElementById('pre-results').innerHTML || '').trim();
+    if (preText) {
+      html += '<h2>Αρχική ψηφοφορία</h2><p>' + preText + '</p>';
+    }
+
+    const postText = stripHtml(document.getElementById('post-results').innerHTML || '').trim();
+    if (postText) {
+      html += '<h2>Τελική ψηφοφορία</h2><p>' + postText + '</p>';
+    }
+
+    const pollText = (document.getElementById('poll-results').textContent || '').trim();
+    if (pollText) {
+      html += '<h2>Ερωτηματολόγιο – Εκσυγχρονισμός, βάρη, ανισότητες</h2><p>' + pollText + '</p>';
+    }
+
+    const citizenText = stripHtml(document.getElementById('citizen-summary').innerHTML || '').trim();
+    if (citizenText) {
+      html += '<h2>Λεκτική σύνοψη προφίλ τάξης</h2><p>' + citizenText + '</p>';
+    }
+
+    const classSummaryText = (document.getElementById('class-summary').value || '').trim();
+    if (classSummaryText) {
+      html += '<h2>Συλλογικό συμπέρασμα της τάξης</h2><p>' + classSummaryText.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    const roundStats = gatherRoundStats();
+    if (roundStats.any) {
+      const maxPerSide = 4 * 4;
+      const totalA = roundStats.totalA;
+      const totalB = roundStats.totalB;
+      let winner;
+      if (totalA > totalB) winner = 'Ομάδα Τρικούπη';
+      else if (totalB > totalA) winner = 'Ομάδα Δηλιγιάννη';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Βαθμολογία κριτών/τριών (τελευταίος γύρος)</h2>';
+      html += `<p>Ομάδα Τρικούπη: ${totalA} / ${maxPerSide}, Ομάδα Δηλιγιάννη: ${totalB} / ${maxPerSide}. ` +
+              `Νικητής γύρου (βάσει rubric): ${winner}.</p>`;
+    }
+
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+    if (scenarioDetails.length) {
+      html += '<h2>Σύγχρονα σενάρια (σύνοψη θέσεων)</h2>';
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+        const sideAId = det.dataset.sideaId;
+        const sideBId = det.dataset.sidebId;
+
+        const sideAText = sideAId
+          ? (document.getElementById(sideAId)?.value || '').trim()
+          : '';
+        const sideBText = sideBId
+          ? (document.getElementById(sideBId)?.value || '').trim()
+          : '';
+
+        if (sideAText || sideBText) {
+          html += `<h3>${title}</h3>`;
+          if (sideAText) {
+            html += '<p><strong>Οπτική «λογικής Τρικούπη»:</strong> ' +
+                    sideAText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (sideBText) {
+            html += '<p><strong>Οπτική «λογικής Δηλιγιάννη»:</strong> ' +
+                    sideBText.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  updateCitizenProfile();
+</script>
+</body>
+</html>
